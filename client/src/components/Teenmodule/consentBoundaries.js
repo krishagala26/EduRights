@@ -10,6 +10,9 @@
 //  - Keep it non-graphic: no descriptions of abuse acts, and keep the
 //    "it is never your fault" messages.
 
+
+import ConsentBoundariesScene from './ConsentBoundariesScene.js';
+
 const consentBoundaries = {
   slug: 'consent-boundaries',
   number: 2,
@@ -20,7 +23,7 @@ const consentBoundaries = {
   coreTheme: 'POCSO Act, 2012 · Bodily autonomy · Recognising pressure and grooming',
   minutes: '8-10',
   sensitive: true,
-  scene: null,
+  scene: ConsentBoundariesScene,
 
   hook: {
     label: 'Think about this',

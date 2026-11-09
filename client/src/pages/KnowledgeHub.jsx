@@ -1,9 +1,11 @@
-// Owner: Member 4 — articles, FAQs, case examples (FR-07)
+import { useLocation } from "react-router-dom";
+import { useAuth } from "../context/AuthContext.jsx";
+import KidsKnowledgeHub from "./Kidsknowledgehub.jsx";
+import TeenKnowledgeHub from "./Teenknowledgehub.jsx";
+
 export default function KnowledgeHub() {
-  return (
-    <div className="app-container">
-      <h1>Knowledge Hub</h1>
-      <p>TODO: articles / FAQs / case-based examples list</p>
-    </div>
-  );
+  const { user } = useAuth();
+  const location = useLocation();
+  const ageGroup = user?.ageGroup ?? location.state?.ageGroup;
+  return ageGroup === "8-12" ? <KidsKnowledgeHub /> : <TeenKnowledgeHub />;
 }
