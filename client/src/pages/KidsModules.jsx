@@ -38,7 +38,7 @@ const modules = [
     coreTheme: "The Child Labour Prohibition Act.",
     path: "/modules/child-labour",
     tone: "sun",
-    animated: true,
+    
   },
   {
     id: 4,
@@ -49,7 +49,7 @@ const modules = [
     coreTheme: "Online Safety, Privacy, and Cyber-Awareness.",
     path: "/modules/internet-safety",
     tone: "mint",
-    animated: true,
+    
   },
   {
     id: 5,

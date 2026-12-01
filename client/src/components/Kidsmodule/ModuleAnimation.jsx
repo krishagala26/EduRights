@@ -105,10 +105,7 @@ export default function ModuleAnimation({ scene: sceneModule, onComplete }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sceneModule]);
 
-  const handleSkip = () => {
-    cancelAnimationFrame(frameRef.current);
-    onCompleteRef.current?.();
-  };
+  
 
   const secondsLeft = sceneModule
     ? Math.max(0, Math.ceil(sceneModule.duration * (1 - progress / 100)))
@@ -144,9 +141,7 @@ export default function ModuleAnimation({ scene: sceneModule, onComplete }) {
           />
         </div>
         <span className="module-animation__time">{secondsLeft}s</span>
-        <button type="button" className="module-animation__skip" onClick={handleSkip}>
-          Skip ⏭
-        </button>
+        
       </div>
     </div>
   );
