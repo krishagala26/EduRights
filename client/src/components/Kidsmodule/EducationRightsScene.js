@@ -670,6 +670,15 @@ function animate(THREE, { elapsed, refs }) {
 export default {
   duration: DURATION,
   captions,
+   // Audio files for Module 1
+  audioFiles: [
+    '/EducationRights_Audio/module1_caption1.mp3',
+    '/EducationRights_Audio/module1_caption2.mp3',
+    '/EducationRights_Audio/module1_caption3.mp3',
+    '/EducationRights_Audio/module1_caption4.mp3',
+    '/EducationRights_Audio/module1_caption5.mp3',
+    '/EducationRights_Audio/module1_caption6.mp3',
+  ],
   init,
   animate,
 };
