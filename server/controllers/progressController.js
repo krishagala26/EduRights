@@ -10,3 +10,4 @@ export const getProgress = async (req, res) => {
 export const updateProgress = async (req, res) => {
   res.status(501).json({ success: false, message: "Not implemented yet" });
 };
+

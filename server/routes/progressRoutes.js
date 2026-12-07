@@ -8,3 +8,4 @@ router.get("/", protect, getProgress);
 router.put("/", protect, updateProgress);
 
 export default router;
+
