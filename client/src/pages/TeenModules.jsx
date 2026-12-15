@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import digitalFingerprint from '../components/Teenmodule/digitalFingerprint.js';
 import consentBoundaries from '../components/Teenmodule/consentBoundaries.js';
 import juvenileJustice from '../components/Teenmodule/juvenileJustice.js';
-import adolescentLabour from '../components/Teenmodule/adolescentLabour.js';
+import adolescentLabour from '../components/Teenmodule/AdolescentLabour.jsx';
 import consumerRights from '../components/Teenmodule/consumerRights.js';
 import grievancePortals from '../components/Teenmodule/grievancePortals.js';
 
@@ -431,18 +431,54 @@ export default function TeenModules({
 
   const activeContent = activeSlug ? MODULE_CONTENT[activeSlug] : null;
 
-  if (activeContent) {
-    return (
-      <ModuleReader
-        content={activeContent}
-        onBack={() => {
+ // if (activeContent) {
+   // return (
+     // <ModuleReader
+       // content={activeContent}
+        //onBack={() => {
+          //setActiveSlug(null);
+          //onSelectSlug?.(null);
+        //}}
+        //onEarnXp={onEarnXp}
+      ///>
+    //);
+  //}
+
+
+if (activeContent?.standaloneScene) {
+  const SceneComponent = activeContent.scene;
+
+  return (
+    <div className="stack" style={{ gap: "1.25rem" }}>
+      <button
+        type="button"
+        className="btn ghost sm"
+        onClick={() => {
           setActiveSlug(null);
           onSelectSlug?.(null);
         }}
-        onEarnXp={onEarnXp}
-      />
-    );
-  }
+      >
+        ← All Teen Modules
+      </button>
+
+      <SceneComponent />
+    </div>
+  );
+}
+
+if (activeContent) {
+  return (
+    <ModuleReader
+      content={activeContent}
+      onBack={() => {
+        setActiveSlug(null);
+        onSelectSlug?.(null);
+      }}
+      onEarnXp={onEarnXp}
+    />
+  );
+}
+
 
   return (
     <div className="stack" style={{ gap: "1.25rem" }}>
