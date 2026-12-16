@@ -1,8 +1,6 @@
-//import { adolescentLabourTopic } from "../Teenhub/KnowledgeHubTopics";
-
 import React, { useEffect, useState } from "react";
 
-//const [showKnowMore, setShowKnowMore] = useState(false);
+const POINTS_PER_ANSWER = 20;
 
 const questions = [
   {
@@ -109,6 +107,52 @@ const scenes = [
   }
 ];
 
+const factsAndLinks = [
+  {
+    title: "Who is an adolescent?",
+    detail:
+      "Under the Child and Adolescent Labour (Prohibition and Regulation) Act, a person aged 14 years or above but below 18 years is an adolescent."
+  },
+  {
+    title: "Protection from hazardous work",
+    detail:
+      "Adolescents cannot be employed in the hazardous occupations and processes listed under the Act. Not every type of work is automatically prohibited."
+  },
+  {
+    title: "Why workplace safety matters",
+    detail:
+      "Dangerous machinery, harmful substances and unsafe working conditions can put a young person's health and development at risk."
+  },
+  {
+    title: "Education and your future",
+    detail:
+      "Education helps young people develop skills and opportunities. Work should never put their safety or education at risk."
+  },
+  {
+    title: "Where to seek help",
+    detail:
+      "If you notice child labour or an unsafe situation, speak to a trusted adult or use an official reporting channel. Children needing care and protection can call Child Helpline 1098 in India."
+  }
+];
+
+const officialLinks = [
+  {
+    label: "India Code — Child and Adolescent Labour Act",
+    href: "https://www.indiacode.nic.in/handle/123456789/1848?view_type=search",
+    note: "Official Government of India legislation database."
+  },
+  {
+    label: "Ministry of Labour — The Act (PDF)",
+    href: "https://www.labour.gov.in/static/uploads/2025/06/310fd9b07c8269501541d6fac9a750f4.pdf",
+    note: "Act published on the Ministry of Labour website."
+  },
+  {
+    label: "PENCIL Portal",
+    href: "https://pencil.gov.in/",
+    note: "Government portal for effective enforcement of child labour protections."
+  }
+];
+
 const speak = (text) => {
   if (!("speechSynthesis" in window)) {
     alert("Voice narration is not supported in this browser.");
@@ -133,6 +177,8 @@ export default function AdolescentLabourScene() {
   const [questionIndex, setQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState({});
   const [finished, setFinished] = useState(false);
+  const [showFacts, setShowFacts] = useState(false);
+
 
   useEffect(() => {
     return () => {
@@ -145,13 +191,17 @@ export default function AdolescentLabourScene() {
   const currentScene = scenes[sceneIndex];
   const currentQuestion = questions[questionIndex];
 
-  const score = questions.reduce((total, question, index) => {
-    return total + (answers[index] === question.answer ? 5 : 0);
-  }, 0);
+  const maxPoints = questions.length * POINTS_PER_ANSWER;
+
+const score = questions.reduce((total, question, index) => {
+  return total +
+    (answers[index] === question.answer ? POINTS_PER_ANSWER : 0);
+ }, 0);
 
   const selectedAnswer = answers[questionIndex];
 
   const startQuiz = () => {
+    setShowFacts(false);
     setGameStarted(true);
     setQuestionIndex(0);
     setAnswers({});
@@ -176,6 +226,7 @@ export default function AdolescentLabourScene() {
   };
 
   const restart = () => {
+    setShowFacts(false);
     setSceneIndex(0);
     setStoryChoice(null);
     setGameStarted(false);
@@ -185,13 +236,13 @@ export default function AdolescentLabourScene() {
   };
 
   const performance =
-    score >= 25
-      ? "Safety Champion 🏆"
-      : score >= 20
-      ? "Smart Decision Maker ⭐"
-      : score >= 15
-      ? "Keep Learning 💪"
-      : "Try Again! 🌱";
+  score >= 100
+    ? "Safety Champion 🏆"
+    : score >= 80
+    ? "Smart Decision Maker ⭐"
+    : score >= 60
+    ? "Keep Learning 💪"
+    : "Try Again! 🌱";
 
   return (
     <div className="labour-game">
@@ -443,6 +494,46 @@ export default function AdolescentLabourScene() {
           margin: 10px 0;
         }
 
+        .facts-box {
+          margin-top: 20px;
+          padding: 18px;
+          background: #f8fafc;
+          border: 1px solid #cbd5e1;
+          border-radius: 14px;
+          text-align: left;
+        }
+
+        .fact-item {
+          background: white;
+          border: 1px solid #e2e8f0;
+          border-radius: 10px;
+          padding: 12px;
+          margin-bottom: 10px;
+          line-height: 1.6;
+        }
+
+        .links-row {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+          margin-top: 14px;
+        }
+
+        .official-link {
+          display: inline-block;
+          padding: 10px 14px;
+          background: #eef2ff;
+          color: #1e3a8a;
+          font-weight: 700;
+          border-radius: 8px;
+          text-decoration: none;
+          font-size: 14px;
+        }
+
+        .official-link:hover {
+          background: #dbeafe;
+        }
+
         @media(max-width:500px) {
           .labour-game { padding: 12px; }
           .comic-scene { padding: 14px; }
@@ -607,7 +698,7 @@ export default function AdolescentLabourScene() {
               </div>
 
               <p style={{ fontSize: 12, color: "#64748b" }}>
-                YOUR CURRENT SCORE: {score} / 30
+                YOUR CURRENT SCORE: {score} / {maxPoints}
               </p>
 
               <h3>{currentQuestion.prompt}</h3>
@@ -662,7 +753,7 @@ export default function AdolescentLabourScene() {
                 >
                   <strong>
                     {selectedAnswer === currentQuestion.answer
-                      ? "✅ Correct! +5 points"
+                      ? `✅ Correct! +${POINTS_PER_ANSWER} points`
                       : "❌ Not quite! No points this time."}
                   </strong>
 
@@ -680,29 +771,84 @@ export default function AdolescentLabourScene() {
               )}
             </>
           ) : (
-            <div className="result-card">
-              <div style={{ fontSize: 55 }}>🏆</div>
-              <h2>Challenge Completed!</h2>
+            
+<div className="result-card">
+  <div style={{ fontSize: 55 }}>🏆</div>
+  <h2>Challenge Completed!</h2>
 
-              <div className="result-score">
-                {score}<span style={{ fontSize: 20 }}>/30</span>
-              </div>
+  <div className="result-score">
+    {score}
+    <span style={{ fontSize: 20 }}>/{maxPoints}</span>
+  </div>
 
-              <h3>{performance}</h3>
+  <h3>{performance}</h3>
 
-              <p>
-                You answered {score / 5} out of 6 questions correctly.
-              </p>
+  <p>
+    You answered {score / POINTS_PER_ANSWER} out of {questions.length} questions correctly.
+    (+{POINTS_PER_ANSWER} points per correct answer)
+  </p>
 
-              <p>
-                Remember: Your safety, education and rights matter.
-                Always speak up when something feels unsafe.
-              </p>
+  <p>
+    Remember: Your safety, education and rights matter.
+    Always speak up when something feels unsafe.
+  </p>
 
-              <button className="game-btn" onClick={restart}>
-                🔄 Play Again
-              </button>
-            </div>
+  <div className="game-actions" style={{ justifyContent: "center" }}>
+    <button
+      type="button"
+      className="game-btn"
+      onClick={restart}
+    >
+      🔄 Play Again
+    </button>
+
+    <button
+      type="button"
+      className="game-btn secondary"
+      onClick={() => setShowFacts((previous) => !previous)}
+    >
+      📚 {showFacts ? "Hide Facts" : "Know More Facts"}
+    </button>
+  </div>
+
+  {showFacts && (
+    <div className="facts-box">
+      <h3 style={{ marginTop: 0 }}>📚 Know More Facts & Official Resources</h3>
+
+      {factsAndLinks.map((item) => (
+        <div key={item.title} className="fact-item">
+          <strong>{item.title}</strong>
+          <p style={{ margin: "4px 0 0", fontSize: 14 }}>
+            {item.detail}
+          </p>
+        </div>
+      ))}
+
+      <h3>🌐 Official Websites</h3>
+
+      <div className="links-row">
+        {officialLinks.map((link) => (
+          <a
+            key={link.href}
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="official-link"
+            title={link.note}
+          >
+            🔗 {link.label} ↗
+          </a>
+        ))}
+      </div>
+
+      <p style={{ fontSize: 12, color: "#64748b", marginTop: 14 }}>
+        These resources are provided for learning and awareness.
+        Speak to a trusted adult if you need help with a real workplace safety concern.
+      </p>
+    </div>
+  )}
+</div>
+
           )}
         </div>
       )}
