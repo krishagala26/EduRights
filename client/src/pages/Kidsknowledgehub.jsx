@@ -1,10 +1,6 @@
-// Kids Knowledge Hub (ages 8-12). A friendly library with four sections:
-// Stories, Big Words, Questions and Who can help, plus Ollie's tip of the
-// day. All text lives in components/Kidshub/kidsHubContent.js.
-
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, Lightbulb, ChevronDown, Phone } from "lucide-react";
+import { ArrowLeft, Lightbulb, ChevronLeft, ChevronRight, Phone, Sparkles, RotateCcw } from "lucide-react";
 import {
   sections,
   tips,
@@ -14,23 +10,14 @@ import {
   helpCards,
   safetySteps,
   helpNote,
-}
-from "../components/Kidshub/Kidshubcontent.js";
+} from "../components/Kidshub/Kidshubcontent.js";
 import "./Kidsknowledgehub.css";
 
-
-
-function Owl({ size = 110 }) {
+function Owl({ size = 104 }) {
   const ink = "#24204A";
   return (
-    <svg
-      viewBox="0 0 120 120"
-      width={size}
-      height={size}
-      role="img"
-      aria-label="Ollie the owl, your guide"
-      className="kh-owl"
-    >
+    <svg viewBox="0 0 120 120" width={size} height={size} role="img"
+      aria-label="Ollie the owl, your guide" className="kh-owl">
       <g stroke={ink} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
         <path d="M26 44 L32 14 L54 32 Z" fill="#8B6CFF" />
         <path d="M94 44 L88 14 L66 32 Z" fill="#8B6CFF" />
@@ -52,18 +39,40 @@ function Owl({ size = 110 }) {
   );
 }
 
-// A new tip each day (the same tip all day)
 function tipOfTheDay() {
   const now = new Date();
-  const dayOfYear = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
-  return tips[dayOfYear % tips.length];
+  const day = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+  return tips[day % tips.length];
 }
 
 export default function KidsKnowledgeHub() {
   const navigate = useNavigate();
   const [section, setSection] = useState("stories");
-  const [openStory, setOpenStory] = useState(null);
+  const [storyIndex, setStoryIndex] = useState(0);
+  const [storyStep, setStoryStep] = useState(0);
+  const [openWord, setOpenWord] = useState(null);
+  const [questionIndex, setQuestionIndex] = useState(0);
+  const [showAnswer, setShowAnswer] = useState(false);
   const [done, setDone] = useState({});
+
+  const story = stories[storyIndex];
+  const question = questions[questionIndex];
+  const storyFinished = storyStep >= story.body.length;
+
+  const changeSection = (id) => {
+    setSection(id);
+    setShowAnswer(false);
+  };
+
+  const nextStory = () => {
+    if (!storyFinished) setStoryStep((step) => step + 1);
+    else {
+      setStoryIndex((index) => (index + 1) % stories.length);
+      setStoryStep(0);
+    }
+  };
+
+  const restartStory = () => setStoryStep(0);
 
   return (
     <div className="kh">
@@ -72,74 +81,96 @@ export default function KidsKnowledgeHub() {
           <ArrowLeft size={18} /> Back to Dashboard
         </button>
 
-        {/* Hero */}
         <section className="kh-hero">
           <Owl />
           <div>
             <span className="kh-eyebrow">📚 Knowledge Hub</span>
-            <h1>Ollie’s Library</h1>
-            <p className="kh-bubble">Pick something to explore. Stories, big words and answers are all here!</p>
+            <h1>Ollie’s Little Learning World</h1>
+            <p className="kh-bubble">Let’s learn with tiny stories, fun words and quick challenges!</p>
           </div>
         </section>
 
-        {/* Tip of the day */}
         <aside className="kh-tip" aria-label="Ollie's tip of the day">
-          <span className="kh-tip__icon" aria-hidden="true">
-            <Lightbulb size={22} />
-          </span>
-          <div>
-            <b>Ollie’s tip of the day</b>
-            <p>{tipOfTheDay()}</p>
-          </div>
+          <span className="kh-tip__icon" aria-hidden="true"><Lightbulb size={22} /></span>
+          <div><b>Ollie’s little tip</b><p>{tipOfTheDay()}</p></div>
         </aside>
 
-        {/* Section buttons */}
         <div className="kh-tabs" role="group" aria-label="Choose a section">
           {sections.map((s) => (
-            <button
-              key={s.id}
-              type="button"
+            <button key={s.id} type="button"
               className={`kh-tab ${section === s.id ? "is-active" : ""}`}
-              aria-pressed={section === s.id}
-              onClick={() => setSection(s.id)}
-            >
+              aria-pressed={section === s.id} onClick={() => changeSection(s.id)}>
               <span aria-hidden="true">{s.emoji}</span> {s.label}
             </button>
           ))}
         </div>
 
-        {/* ---------- Stories ---------- */}
         {section === "stories" && (
-          <section className="kh-panel" aria-label="Stories">
-            <ul className="kh-grid kh-grid--stories">
-              {stories.map((st) => {
-                const open = openStory === st.id;
+          <section className="kh-panel" aria-label="Story adventures">
+            <div className="kh-card kh-tone-sun kh-adventure">
+              <div className="kh-adventure__top">
+                <span className="kh-card__emoji">{story.emoji}</span>
+                <span className="kh-meta">STORY {storyIndex + 1} OF {stories.length}</span>
+              </div>
+              <h2>{story.title}</h2>
+              <div className="kh-progress" aria-label={`Story step ${Math.min(storyStep + 1, story.body.length)} of ${story.body.length}`}>
+                {story.body.map((_, i) => (
+                  <span key={i} className={i <= storyStep ? "is-done" : ""} />
+                ))}
+              </div>
+              <div className="kh-scene" key={`${story.id}-${storyStep}`}>
+                {storyStep < story.body.length ? (
+                  <>
+                    <span className="kh-scene__emoji" aria-hidden="true">
+                      {storyStep === 0 ? "🌈" : storyStep === 1 ? "✨" : "🎉"}
+                    </span>
+                    <p>{story.body[storyStep]}</p>
+                  </>
+                ) : (
+                  <>
+                    <span className="kh-scene__emoji" aria-hidden="true">🦉</span>
+                    <h3>Ollie’s lesson</h3>
+                    <p>{story.lesson}</p>
+                  </>
+                )}
+              </div>
+              <div className="kh-adventure__actions">
+                {storyStep > 0 && (
+                  <button type="button" className="kh-btn kh-btn--light"
+                    onClick={() => setStoryStep((step) => step - 1)}>
+                    <ChevronLeft size={16} /> Back
+                  </button>
+                )}
+                <button type="button" className="kh-btn" onClick={nextStory}>
+                  {storyFinished ? "Next story" : storyStep === story.body.length - 1 ? "See Ollie’s lesson" : "Next scene"}
+                  <ChevronRight size={16} />
+                </button>
+              </div>
+              <p className="kh-meta kh-story-hint">Little steps, big learning! 🌟</p>
+            </div>
+          </section>
+        )}
+
+        {section === "words" && (
+          <section className="kh-panel" aria-label="Big words">
+            <p className="kh-section-hint">Tap a card to flip it and discover what the word means.</p>
+            <ul className="kh-grid kh-grid--words">
+              {words.map((w) => {
+                const open = openWord === w.id;
                 return (
-                  <li key={st.id} className={`kh-card kh-tone-${st.tone} ${open ? "is-open" : ""}`}>
-                    <span className="kh-card__emoji" aria-hidden="true">{st.emoji}</span>
-                    <h2>{st.title}</h2>
-                    <span className="kh-meta">{st.minutes} min read</span>
-
-                    <button
-                      type="button"
-                      className="kh-btn"
-                      aria-expanded={open}
-                      onClick={() => setOpenStory(open ? null : st.id)}
-                    >
-                      {open ? "Close story" : "Read story"}
-                      <ChevronDown size={16} className="kh-chevron" aria-hidden="true" />
+                  <li key={w.id} className={`kh-word ${open ? "is-open" : ""}`}>
+                    <button type="button" className="kh-word__flip"
+                      aria-expanded={open} onClick={() => setOpenWord(open ? null : w.id)}>
+                      <span className="kh-word__emoji" aria-hidden="true">{w.emoji}</span>
+                      <h2>{w.word}</h2>
+                      {open ? (
+                        <>
+                          <p>{w.meaning}</p>
+                          <p className="kh-example"><b>Example:</b> {w.example}</p>
+                          <span className="kh-meta">Tap to hide</span>
+                        </>
+                      ) : <span className="kh-meta">Tap to reveal ✨</span>}
                     </button>
-
-                    {open && (
-                      <div className="kh-story">
-                        {st.body.map((p) => (
-                          <p key={p}>{p}</p>
-                        ))}
-                        <p className="kh-lesson">
-                          <span aria-hidden="true">🦉</span> <b>Ollie says:</b> {st.lesson}
-                        </p>
-                      </div>
-                    )}
                   </li>
                 );
               })}
@@ -147,77 +178,75 @@ export default function KidsKnowledgeHub() {
           </section>
         )}
 
-        {/* ---------- Big Words ---------- */}
-        {section === "words" && (
-          <section className="kh-panel" aria-label="Big words">
-            <ul className="kh-grid kh-grid--words">
-              {words.map((w) => (
-                <li key={w.id} className="kh-word">
-                  <span className="kh-word__emoji" aria-hidden="true">{w.emoji}</span>
-                  <h2>{w.word}</h2>
-                  <p>{w.meaning}</p>
-                  <p className="kh-example">
-                    <b>Example:</b> {w.example}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
-        {/* ---------- Questions ---------- */}
         {section === "questions" && (
-          <section className="kh-panel" aria-label="Questions kids ask">
-            <div className="kh-faq">
-              {questions.map((item) => (
-                <details key={item.id} className="kh-q">
-                  <summary>{item.q}</summary>
-                  <div className="kh-answer">
-                    <span className="kh-answer__owl" aria-hidden="true">🦉</span>
-                    <p>{item.a}</p>
-                  </div>
-                </details>
-              ))}
+          <section className="kh-panel" aria-label="Ollie's quick questions">
+            <div className="kh-card kh-tone-sky kh-quiz">
+              <span className="kh-card__emoji">🦉</span>
+              <span className="kh-meta">OLLIE’S QUICK QUESTIONS · {questionIndex + 1} / {questions.length}</span>
+              <div className="kh-progress">
+                {questions.map((item, i) => <span key={item.id} className={i <= questionIndex ? "is-done" : ""} />)}
+              </div>
+              <h2>{question.q}</h2>
+              <p className="kh-quiz__prompt">What do you think? Have a guess, then reveal Ollie’s answer.</p>
+              {!showAnswer ? (
+                <button type="button" className="kh-btn" onClick={() => setShowAnswer(true)}>
+                  Show Ollie’s answer <Sparkles size={16} />
+                </button>
+              ) : (
+                <div className="kh-answer" role="status">
+                  <span className="kh-answer__owl" aria-hidden="true">💡</span>
+                  <p>{question.a}</p>
+                </div>
+              )}
+              <div className="kh-adventure__actions">
+                <button type="button" className="kh-btn kh-btn--light"
+                  disabled={questionIndex === 0}
+                  onClick={() => { setQuestionIndex((i) => i - 1); setShowAnswer(false); }}>
+                  <ChevronLeft size={16} /> Back
+                </button>
+                <button type="button" className="kh-btn"
+                  onClick={() => {
+                    setQuestionIndex((i) => (i + 1) % questions.length);
+                    setShowAnswer(false);
+                  }}>
+                  {questionIndex === questions.length - 1 ? "Start again" : "Next question"}
+                  <ChevronRight size={16} />
+                </button>
+              </div>
             </div>
           </section>
         )}
 
-        {/* ---------- Who can help ---------- */}
         {section === "help" && (
           <section className="kh-panel" aria-label="Who can help">
+            <p className="kh-section-hint">You never have to solve a big worry alone. These helpers are here for you.</p>
             <ul className="kh-grid kh-grid--help">
               {helpCards.map((h) => (
                 <li key={h.id} className={`kh-card kh-tone-${h.tone}`}>
                   <span className="kh-card__emoji" aria-hidden="true">{h.emoji}</span>
                   <h2>{h.title}</h2>
-                  {h.number && (
-                    <span className="kh-number">
-                      <Phone size={16} aria-hidden="true" /> {h.number}
-                    </span>
-                  )}
+                  {h.number && <span className="kh-number"><Phone size={16} aria-hidden="true" /> {h.number}</span>}
                   <p>{h.text}</p>
                 </li>
               ))}
             </ul>
-
             <div className="kh-steps">
-              <h2>My safety steps</h2>
-              <p>Tick each one when you know it!</p>
+              <h2>🛡️ My safety stars</h2>
+              <p>Tick the things you know. Can you collect all five stars?</p>
               <ul>
                 {safetySteps.map((step) => (
                   <li key={step}>
                     <label>
-                      <input
-                        type="checkbox"
-                        checked={!!done[step]}
-                        onChange={() => setDone((d) => ({ ...d, [step]: !d[step] }))}
-                      />
+                      <input type="checkbox" checked={!!done[step]}
+                        onChange={() => setDone((d) => ({ ...d, [step]: !d[step] }))} />
                       <span>{step}</span>
+                      {done[step] && <b aria-label="Completed"> ⭐</b>}
                     </label>
                   </li>
                 ))}
               </ul>
               <p className="kh-steps__note">{helpNote}</p>
+              <p className="kh-stars-count">{Object.values(done).filter(Boolean).length} / {safetySteps.length} safety stars collected ⭐</p>
             </div>
           </section>
         )}

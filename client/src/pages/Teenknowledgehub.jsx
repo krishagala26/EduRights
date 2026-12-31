@@ -1,11 +1,11 @@
 // Teen Knowledge Hub (ages 13-16). Four sections: Law explainers, Case of
 // the day, Know your rights and Get help. Law explainers and Know your
-// rights can be searched and filtered by topic. All text lives in
+// rights can be filtered by topic. All text lives in
 // components/Teenhub/teenHubContent.js.
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, Search, ExternalLink, RefreshCw, Phone, Check, X } from "lucide-react";
+import { ArrowLeft, ExternalLink, RefreshCw, Phone, Check, X } from "lucide-react";
 import {
   sections,
   topics,
@@ -31,20 +31,13 @@ export default function TeenKnowledgeHub() {
   const navigate = useNavigate();
   const [section, setSection] = useState("explainers");
   const [topic, setTopic] = useState("All");
-  const [query, setQuery] = useState("");
   const [caseIndex, setCaseIndex] = useState(caseOfTheDayIndex);
   const [picked, setPicked] = useState(null); // option id chosen for the current case
 
-  const q = query.trim().toLowerCase();
-  const matches = (item, text) =>
-    (topic === "All" || item.topic === topic) && (q === "" || text.toLowerCase().includes(q));
-
-  const shownExplainers = explainers.filter((e) =>
-    matches(e, [e.title, e.short, e.plain, ...e.points].join(" "))
-  );
-  const shownRights = rights.filter((r) =>
-    matches(r, [r.title, r.when, r.remember, ...r.steps].join(" "))
-  );
+  // Topic chips keep the hub easy to browse without needing a search bar.
+  const matchesTopic = (item) => topic === "All" || item.topic === topic;
+  const shownExplainers = explainers.filter(matchesTopic);
+  const shownRights = rights.filter(matchesTopic);
 
   const todaysCase = cases[caseIndex];
   const chosen = picked ? todaysCase.options.find((o) => o.id === picked) : null;
@@ -87,19 +80,9 @@ export default function TeenKnowledgeHub() {
           ))}
         </div>
 
-        {/* Search and topic filters */}
+        {/* Topic filters: no search bar, just clear topic-based browsing */}
         {showFilters && (
           <div className="th-filters">
-            <label className="th-search">
-              <Search size={18} aria-hidden="true" />
-              <span className="th-sr">Search the hub</span>
-              <input
-                type="search"
-                placeholder="Search laws, rights and steps"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-              />
-            </label>
             <div className="th-chips" role="group" aria-label="Filter by topic">
               {topics.map((t) => (
                 <button
@@ -155,7 +138,7 @@ export default function TeenKnowledgeHub() {
                 </details>
               ))}
               {shownExplainers.length === 0 && (
-                <p className="th-empty">Nothing matches that search. Try another word or topic.</p>
+                <p className="th-empty">No items in this topic yet. Choose another topic to explore.</p>
               )}
             </div>
           </section>
@@ -164,11 +147,15 @@ export default function TeenKnowledgeHub() {
         {/* ---------- Case of the day ---------- */}
         {section === "case" && (
           <section className="th-panel" aria-label="Case of the day">
+            <p className="th-count">
+              A short practice scenario based on situations young people may face. These are learning
+              scenarios, not records of actual court cases.
+            </p>
             <div className="th-card th-case">
               <div className="th-case__head">
                 <span className="th-topic" data-topic={todaysCase.topic}>{todaysCase.topic}</span>
                 <span className="th-count">
-                  Case {caseIndex + 1} of {cases.length}
+                  Scenario {caseIndex + 1} of {cases.length}
                 </span>
               </div>
               <h2>{todaysCase.title}</h2>
@@ -204,7 +191,7 @@ export default function TeenKnowledgeHub() {
 
               {chosen && (
                 <div className={`th-feedback ${chosen.correct ? "is-correct" : "is-wrong"}`} role="status">
-                  <b>{chosen.correct ? "Strong choice" : "Not the best move"}</b>
+                  <b>{chosen.correct ? "Good thinking" : "Think it through"}</b>
                   <p>{chosen.why}</p>
                   {!chosen.correct && (
                     <p>
@@ -269,7 +256,7 @@ export default function TeenKnowledgeHub() {
                 </details>
               ))}
               {shownRights.length === 0 && (
-                <p className="th-empty">Nothing matches that search. Try another word or topic.</p>
+                <p className="th-empty">No items in this topic yet. Choose another topic to explore.</p>
               )}
             </div>
           </section>

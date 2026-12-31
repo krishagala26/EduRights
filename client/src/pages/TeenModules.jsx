@@ -5,8 +5,8 @@ import digitalFingerprint from '../components/Teenmodule/digitalFingerprint.jsx'
 import consentBoundaries from '../components/Teenmodule/consentBoundaries.jsx';
 import juvenileJustice from '../components/Teenmodule/juvenileJustice.jsx';
 import adolescentLabour from '../components/Teenmodule/AdolescentLabour.jsx';
-import consumerRights from '../components/Teenmodule/consumerRights.js';
-import grievancePortals from '../components/Teenmodule/grievancePortals.js';
+import consumerRights from '../components/Teenmodule/consumerRights.jsx';
+import grievancePortals from '../components/Teenmodule/grievancePortals.jsx';
 
 
 /* ========================================================================== */
