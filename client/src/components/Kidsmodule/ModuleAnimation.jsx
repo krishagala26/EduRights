@@ -187,12 +187,12 @@ if (activeIndex !== activeCaptionIndexRef.current) {
 
   // Play or pause animation and voice
 const handlePlayPause = async () => {
-  if (isPlaying) {
-    audioRef.current?.pause();
-    setIsPlaying(false);
-    return;
-  }
-
+ if (isPlaying) {
+  audioRef.current?.pause();
+  isPlayingRef.current = false;
+  setIsPlaying(false);
+  return;
+}
   const activeIndex = sceneModule.captions.findIndex(
     (c) =>
       elapsedRef.current >= c.start &&
@@ -221,6 +221,7 @@ const handlePlayPause = async () => {
     }
   }
 
+  isPlayingRef.current = true;
   setIsPlaying(true);
 };
   
@@ -261,8 +262,8 @@ const handlePlayPause = async () => {
           aria-valuenow={Math.round(progress)}
         >
           <div
-            className="module-animation__progress-fill"
-            style={{ width: `${progress}%` }}
+          className="module-animation__progress-fill"
+          style={{ transform: `scaleX(${progress / 100})` }}
           />
         </div>
         <span className="module-animation__time">{secondsLeft}s</span>

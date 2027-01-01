@@ -472,5 +472,20 @@ function animate(THREE, { elapsed: e, refs }) {
   });
 }
 
-const EmergencyActionScene = { duration: DURATION, captions, init, animate };
+const EmergencyActionScene = {
+  duration: DURATION,
+  captions,
+  audioFiles: [
+    '/EducationRights_Audio/module6_caption1.mp3',
+    '/EducationRights_Audio/module6_caption2.mp3',
+    '/EducationRights_Audio/module6_caption3.mp3',
+    '/EducationRights_Audio/module6_caption4.mp3',
+    '/EducationRights_Audio/module6_caption5.mp3',
+    '/EducationRights_Audio/module6_caption6.mp3',
+    '/EducationRights_Audio/module6_caption7.mp3',
+  ],
+  init,
+  animate,
+};
+
 export default EmergencyActionScene;

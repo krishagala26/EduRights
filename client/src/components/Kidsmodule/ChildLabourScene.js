@@ -851,11 +851,24 @@ function animate(THREE, { elapsed, refs }) {
   }
 }
 
+
 const ChildLabourScene = {
   duration: DURATION,
   captions,
+
+  audioFiles: [
+    '/EducationRights_Audio/module3_caption1.mp3',
+    '/EducationRights_Audio/module3_caption2.mp3',
+    '/EducationRights_Audio/module3_caption3.mp3',
+    '/EducationRights_Audio/module3_caption4.mp3',
+    '/EducationRights_Audio/module3_caption5.mp3',
+    '/EducationRights_Audio/module3_caption6.mp3',
+    '/EducationRights_Audio/module3_caption7.mp3',
+  ],
+
   init,
   animate,
 };
 
 export default ChildLabourScene;
+

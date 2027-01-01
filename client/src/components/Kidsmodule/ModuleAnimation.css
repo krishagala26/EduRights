@@ -87,10 +87,12 @@
 }
 
 .module-animation__progress-fill {
+  width: 100%;
   height: 100%;
   background: var(--md-main, #FFC93C);
   border-radius: 999px;
-  transition: width 0.15s linear;
+  transform-origin: left center;
+  transition: transform 0.15s linear;
 }
 
 .module-animation__time {

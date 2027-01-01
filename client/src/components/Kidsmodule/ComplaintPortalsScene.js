@@ -339,5 +339,24 @@ function animate(THREE, { elapsed: e, refs }) {
   });
 }
 
-const ComplaintPortalsScene = { duration: DURATION, captions, init, animate };
+
+const ComplaintPortalsScene = {
+  duration: DURATION,
+  captions,
+
+  audioFiles: [
+    '/EducationRights_Audio/module5_caption1.mp3',
+    '/EducationRights_Audio/module5_caption2.mp3',
+    '/EducationRights_Audio/module5_caption3.mp3',
+    '/EducationRights_Audio/module5_caption4.mp3',
+    '/EducationRights_Audio/module5_caption5.mp3',
+    '/EducationRights_Audio/module5_caption6.mp3',
+    '/EducationRights_Audio/module5_caption7.mp3',
+  ],
+
+  init,
+  animate,
+};
+
 export default ComplaintPortalsScene;
+

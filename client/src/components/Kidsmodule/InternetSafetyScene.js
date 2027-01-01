@@ -1002,9 +1002,20 @@ function animate(THREE, { elapsed, refs }) {
 }
 
 // Final scene export
+
 const InternetSafetyScene = {
   duration: DURATION,
   captions,
+
+  audioFiles: [
+    '/EducationRights_Audio/module4_caption1.mp3',
+    '/EducationRights_Audio/module4_caption2.mp3',
+    '/EducationRights_Audio/module4_caption3.mp3',
+    '/EducationRights_Audio/module4_caption4.mp3',
+    '/EducationRights_Audio/module4_caption5.mp3',
+    '/EducationRights_Audio/module4_caption6.mp3',
+  ],
+
   init,
   animate,
 };
